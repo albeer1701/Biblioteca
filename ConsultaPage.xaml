@@ -1,0 +1,151 @@
+<ContentPage
+    x:Class="Biblioteca.ConsultaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Consulta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <!-- CABECERA -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   Margin="0,20,0,10">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Image Source="search_icon.png" HeightRequest="28" />
+                    <Label Text="Consulta de Biblioteca"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- BLOQUE DE BÚSQUEDA -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="{StaticResource PrimaryColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Buscar por:"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                        <RadioButton x:Name="RbAuthors"
+                                     Content="Autores"
+                                     IsChecked="True"
+                                     CheckedChanged="OnModeChanged"
+                                     TextColor="{StaticResource TextPrimary}" />
+
+                        <RadioButton x:Name="RbPublishers"
+                                     Content="Editoriales"
+                                     CheckedChanged="OnModeChanged"
+                                     TextColor="{StaticResource TextPrimary}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- LISTA DE AUTORES / EDITORIALES -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="{StaticResource PrimaryColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="LabelGroup"
+                           Text="Autores"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="10"
+                           Padding="5"
+                           HasShadow="False">
+                        <ListView x:Name="ListGroup"
+                                  ItemSelected="OnGroupSelected"
+                                  HeightRequest="150"
+                                  SeparatorVisibility="None"
+                                  BackgroundColor="Transparent">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextCell Text="{Binding}"
+                                              TextColor="{StaticResource TextPrimary}" />
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- LISTA DE TÍTULOS -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="{StaticResource PrimaryColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Títulos"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="10"
+                           Padding="5"
+                           HasShadow="False">
+                        <ListView x:Name="ListTitles"
+                                  HeightRequest="150"
+                                  SeparatorVisibility="None"
+                                  BackgroundColor="Transparent">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <Grid Padding="8">
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer NumberOfTapsRequired="2"
+                                                                      Tapped="OnTitleDoubleTapped" />
+                                            </Grid.GestureRecognizers>
+                                            <Label Text="{Binding}"
+                                                   TextColor="{StaticResource TextPrimary}"
+                                                   FontAttributes="Bold" />
+                                        </Grid>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- PORTADA -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="{StaticResource PrimaryColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Portada del libro seleccionado"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="10"
+                           Padding="10"
+                           HasShadow="False">
+                        <Image x:Name="CoverImage"
+                               Aspect="AspectFit"
+                               HeightRequest="250"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

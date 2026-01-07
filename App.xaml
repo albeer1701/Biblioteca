@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="Biblioteca.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Application.Resources>
+
+        <!-- PALETA DE COLORES ELEGANTE Y CLÁSICA -->
+        <Color x:Key="PrimaryColor">#D4AF37</Color>
+        <!-- Dorado elegante -->
+        <Color x:Key="SecondaryColor">#4C5B2A</Color>
+        <!-- Verde oliva oscuro -->
+        <Color x:Key="SuccessColor">#7A8C45</Color>
+        <!-- Verde cuero suave -->
+        <Color x:Key="DangerColor">#5A2E2E</Color>
+        <!-- Burdeos oscuro -->
+        <Color x:Key="SurfaceColor">#3E2A20</Color>
+        <!-- Marrón cuero -->
+        <Color x:Key="BackgroundStart">#2B1E17</Color>
+        <!-- Degradado superior madera -->
+        <Color x:Key="BackgroundEnd">#3C2A1F</Color>
+        <!-- Degradado inferior cálido -->
+        <Color x:Key="TextPrimary">#F5E9D3</Color>
+        <!-- Marfil cálido -->
+        <Color x:Key="TextSecondary">#C8BFB0</Color>
+        <!-- Beige suave -->
+
+        <!-- TIPOGRAFÍA GENERAL -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+        </Style>
+
+        <!-- ENTRADAS DE TEXTO -->
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="{StaticResource SurfaceColor}" />
+            <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+            <Setter Property="PlaceholderColor" Value="{StaticResource TextSecondary}" />
+            <Setter Property="HeightRequest" Value="42"/>
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+
+        <!-- BOTONES -->
+        <Style TargetType="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HeightRequest" Value="45"/>
+            <Setter Property="TextColor" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BackgroundColor" Value="{StaticResource SecondaryColor}"/>
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Brush="Black" Opacity="0.3" Radius="8"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- TARJETAS -->
+        <Style TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="{StaticResource SurfaceColor}" />
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="HasShadow" Value="True"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,8"/>
+        </Style>
+
+        <!-- PAGINAS -->
+        <Style TargetType="ContentPage">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="{StaticResource BackgroundStart}" Offset="0.0" />
+                        <GradientStop Color="{StaticResource BackgroundEnd}" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- RADIOBUTTONS -->
+        <Style TargetType="RadioButton">
+            <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Scale" Value="1.1"/>
+        </Style>
+
+        <!-- SHELL (Pestañas y barra superior) -->
+        <Style TargetType="Shell">
+            <Setter Property="BackgroundColor" Value="{StaticResource SurfaceColor}" />
+            <Setter Property="Shell.TitleColor" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource SurfaceColor}" />
+            <Setter Property="Shell.TabBarForegroundColor" Value="{StaticResource TextPrimary}" />
+            <Setter Property="Shell.TabBarTitleColor" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="Shell.TabBarUnselectedColor" Value="{StaticResource TextSecondary}" />
+        </Style>
+
+    </Application.Resources>
+</Application>

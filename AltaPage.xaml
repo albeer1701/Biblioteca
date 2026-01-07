@@ -1,0 +1,149 @@
+<ContentPage
+    x:Class="Biblioteca.AltaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Alta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <!-- CABECERA -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   Margin="0,20,0,10">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Image Source="book_icon.png" HeightRequest="28" />
+                    <Label Text="Nuevo Libro"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- CONTENEDOR PRINCIPAL -->
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   CornerRadius="14"
+                   Padding="20"
+                   HasShadow="True"
+                   Margin="0,0,0,30"
+                   BorderColor="{StaticResource PrimaryColor}">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- CAMPOS DE TEXTO -->
+                    <Label Text="Datos del libro"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="8"
+                           Padding="0"
+                           HasShadow="False">
+                        <Entry x:Name="TitleEntry"
+                               Placeholder="Título"
+                               ClearButtonVisibility="WhileEditing"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}"
+                               BackgroundColor="Transparent"
+                               HeightRequest="45"
+                               FontAttributes="Bold" />
+                    </Frame>
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="8"
+                           Padding="0"
+                           HasShadow="False">
+                        <Entry x:Name="AuthorEntry"
+                               Placeholder="Autor"
+                               ClearButtonVisibility="WhileEditing"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}"
+                               BackgroundColor="Transparent"
+                               HeightRequest="45"
+                               FontAttributes="Bold" />
+                    </Frame>
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="8"
+                           Padding="0"
+                           HasShadow="False">
+                        <Entry x:Name="PublisherEntry"
+                               Placeholder="Editorial"
+                               ClearButtonVisibility="WhileEditing"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}"
+                               BackgroundColor="Transparent"
+                               HeightRequest="45"
+                               FontAttributes="Bold" />
+                    </Frame>
+
+                    <!-- PORTADA -->
+                    <Label Text="Portada seleccionada:"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+
+                    <Frame BackgroundColor="#4B3428"
+                           CornerRadius="10"
+                           Padding="10"
+                           HasShadow="False"
+                           Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="8">
+                            <Image x:Name="CoverPreview"
+                                   Aspect="AspectFit"
+                                   HeightRequest="200"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                            <Button Text="Seleccionar imagen"
+                                    CommandParameter="{Binding Source={x:Reference CoverPreview}}"
+                                    Clicked="OnSelectImageClicked"
+                                    BackgroundColor="{StaticResource SecondaryColor}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    CornerRadius="10"
+                                    HeightRequest="45"
+                                    FontAttributes="Bold">
+                                <Button.Shadow>
+                                    <Shadow Brush="Black" Opacity="0.3" Radius="10" />
+                                </Button.Shadow>
+                            </Button>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- BOTONES -->
+                    <HorizontalStackLayout HorizontalOptions="Center"
+                                           Spacing="16"
+                                           Margin="0,10,0,0">
+                        <Button Text="Guardar"
+                                Clicked="OnSaveClicked"
+                                BackgroundColor="{StaticResource SecondaryColor}"
+                                TextColor="{StaticResource TextPrimary}"
+                                CornerRadius="10"
+                                WidthRequest="120"
+                                HeightRequest="45"
+                                FontAttributes="Bold">
+                            <Button.Shadow>
+                                <Shadow Brush="Black" Opacity="0.3" Radius="10"/>
+                            </Button.Shadow>
+                        </Button>
+
+                        <Button Text="Limpiar"
+                                Clicked="OnClearClicked"
+                                BackgroundColor="{StaticResource DangerColor}"
+                                TextColor="{StaticResource TextPrimary}"
+                                CornerRadius="10"
+                                WidthRequest="120"
+                                HeightRequest="45"
+                                FontAttributes="Bold">
+                            <Button.Shadow>
+                                <Shadow Brush="Black" Opacity="0.3" Radius="10"/>
+                            </Button.Shadow>
+                        </Button>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

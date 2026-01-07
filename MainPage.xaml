@@ -1,0 +1,19 @@
+﻿<ContentPage
+    x:Class="Biblioteca.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Principal" >
+
+    <Grid>
+        <Image Source="biblioteca.jpg" Aspect="AspectFill" Opacity="0.85"/>
+
+        <Label
+                Text="Biblioteca Valle Inclan"
+                BackgroundColor="#FFFFFFCC"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Start"
+                TextColor="Black"/>
+    </Grid>
+</ContentPage>
